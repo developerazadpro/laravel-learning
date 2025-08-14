@@ -6,6 +6,10 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use File;
+use Illuminate\Support\Facades\Response;
+use Intervention\Image\ImageManager;
+use Intervention\Image\Drivers\Gd\Driver;
+use Intervention\Image\Encoders\JpegEncoder;
 
 class FileController extends Controller
 {
@@ -59,4 +63,16 @@ class FileController extends Controller
      public function fileDownload(Request $request){
         return redirect()->download(public_path('/storage/upload/myphoto.png'));
      }
+
+     public function WorkingWithImage(){
+      $manager = new ImageManager(new Driver());
+
+      $image = $manager->read(public_path('storage/upload/myphoto.png'));
+
+      $encodedImage = $image->encode(new JpegEncoder()); // Encode the image to JPEG format
+
+      return Response::make($encodedImage->toString(), 200, [
+         'Content-Type' => 'image/jpeg',
+      ]);
+   }
 }

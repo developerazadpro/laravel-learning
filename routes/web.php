@@ -17,6 +17,7 @@ use App\Jobs\SendNewOrderMail;
 use Illuminate\Support\Facades\Request;
 use Illuminate\Support\Facades\Session;
 
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -52,6 +53,8 @@ Route::get('/file', [FileController::class, 'file'])->name('file');
 Route::post('/file', [FileController::class, 'fileUpload'])->name('file.upload');
 Route::get('/file/delete', [FileController::class, 'fileDelete'])->name('file.delete');
 Route::get('/file/download', [FileController::class, 'fileDownload'])->name('file.download');
+Route::get('/wwimage', [FileController::class, 'WorkingWithImage'])->name('WorkingWithImage');
+
 
 Route::get('/profile', [ProfileController::class, 'index']);
 Route::get('/profile/admin', [ProfileController::class, 'adminArea']);
