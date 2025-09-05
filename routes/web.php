@@ -14,6 +14,7 @@ use App\Mail\TestEmail;
 use App\Mail\WelcomeMail;
 use Illuminate\Support\Facades\Mail;
 use App\Jobs\SendNewOrderMail;
+use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Support\Facades\Request;
 use Illuminate\Support\Facades\Session;
 
@@ -27,6 +28,8 @@ use Illuminate\Support\Facades\Session;
 | contains the "web" middleware group. Now create something great!
 |
 */
+
+//Schedule::command('telescope:prune --hours=48')->daily();
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 // Route::get('/', function () {
